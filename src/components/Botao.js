@@ -3,17 +3,26 @@ import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 
 
-export default function Botao({valor, func }) {
+export default function Botao({valor, func, operacao }) {
+
+    function acao(op) {
+        if (op == "incrementar"){
+            func(valor + 1);
+        }
+        else{
+            func(valor - 1)
+        }
+    }
 
     return (
         <View>
             <TouchableOpacity
-                style={[styles.btn, styles.btnSomar]}
-                onPress={() => func(valor + 1)}
+                style={[styles.btn, operacao == "incrementar" ? styles.btnSomar : styles.btnSubtrair]}
+                onPress={() => acao(operacao)}
             >
-                <Text style={styles.btnTexto}>Adicionar</Text>
+                <Text style={styles.btnTexto}>operacao</Text>
             </TouchableOpacity>
-            {valor != 0 && (
+            {/* {valor != 0 && (
                 <TouchableOpacity
                     style={[styles.btn, styles.btnSubtrair]}
                     onPress={() => func(valor - 1)}
@@ -21,7 +30,7 @@ export default function Botao({valor, func }) {
                 >
                     <Text style={styles.btnTexto}>Subtrair</Text>
                 </TouchableOpacity>
-            )}
+            )} */}
         </View>
     );
 }

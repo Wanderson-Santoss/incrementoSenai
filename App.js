@@ -15,7 +15,9 @@ export default function App() {
       <Header valor = {contar} />  
       {/* sempre que precisar passar alguma variavel, constante para dentro do container  fazemos isso acima */}
 
-    <Botao valor={contar} func={setContar} />
+    <Botao valor={contar} func={setContar} operacao ="incrementar" />
+    {contar > 0 && <Botao valor={contar} func={setContar} operacao ="decrementar" />}
+
 
 {/*       { contar != 0 &&(
         <TouchableOpacity
